@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>S&P 500 ROI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="calculator-card">
+        <h2>S&P 500 Investment Calculator</h2>
+        <p class="subtitle">Based on historical 10% average annual returns</p>
+
+        <div class="input-group">
+            <label>Initial Investment ($)</label>
+            <input type="number" id="principal" value="1000">
+        </div>
+
+        <div class="input-group">
+            <label>Monthly Contribution ($)</label>
+            <input type="number" id="monthly" value="100">
+        </div>
+
+        <div class="input-group">
+            <label>Years to Invest</label>
+            <input type="number" id="years" value="10">
+        </div>
+
+        <button onclick="sendDataToJava()">Calculate Growth</button>
+
+        <div class="result-box">
+            <h3>Estimated Future Value:</h3>
+            <span id="finalResult">$0.00</span>
+        </div>
+    </div>
+
+    <script>
+        async function sendDataToJava() {
+            // 1. Grab the values the user typed into the input boxes
+            const p = document.getElementById('principal').value;
+            const m = document.getElementById('monthly').value;
+            const y = document.getElementById('years').value;
+
+            // 2. Call our Spring Boot bridge URL and pass the values along
+            const response = await fetch(`/calculate?principal=${p}&monthly=${m}&years=${y}`);
+
+            // 3. Wait for Java to send back the JSON answer
+            const data = await response.json();
+
+            // 4. Update the text on screen with the calculated total
+            document.getElementById('finalResult').innerText = "$" + data.total.toLocaleString();
+        }
+    </script>
+</body>
+
+</html>
