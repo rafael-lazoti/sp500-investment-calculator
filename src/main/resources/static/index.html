@@ -38,12 +38,12 @@
 
     <script>
         async function sendDataToJava() {
-            // 1. Grab the values the user typed into the input boxes
+            // 1. Grab the values the user typed into the input boxes input values
             const p = document.getElementById('principal').value;
             const m = document.getElementById('monthly').value;
             const y = document.getElementById('years').value;
 
-            // 2. Call our Spring Boot bridge URL and pass the values along
+            // 2. Call the Spring Boot bridge URL and pass the values along
             const response = await fetch(`/calculate?principal=${p}&monthly=${m}&years=${y}`);
 
             // 3. Wait for Java to send back the JSON answer

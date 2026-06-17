@@ -1,10 +1,11 @@
 package com.smp500calc.smp500calculator;
 
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.GetMapping;
 import java.util.HashMap;
 import java.util.Map;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class CalculatorController {
@@ -19,21 +20,16 @@ public class CalculatorController {
         double monthlyRate = annualRate / 12;
         int months = years * 12;
 
-        // Calculatescompund interestfor initial investments + monthly investments
+        // compound interest math formula
+        double futureValue = principal * Math.pow(1 + annualRate, years) 
+                           + monthly * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate;
 
-        double futureValue = principal * Math.pow(1 + annualRate, months) + (Math.pow(1 + monthlyRate, monthly)
-                - 1) / monthlyRate;
+        // Round to 2 decimal
+        double roundedValue = Math.round(futureValue * 100.0) / 100.0;
 
-        // Rounds to 2 decimal places
-
-        double roundedValue = (futureValue * 100.0) / 100.0;
-
-        // Packages data into JSON and sends it back to website
-
+        // Send it back to html as JSON
         Map<String, Double> response = new HashMap<>();
         response.put("total", roundedValue);
         return response;
-
     }
-
 }
